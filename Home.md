@@ -1,6 +1,6 @@
 Welcome to the luvit wiki!
 
-Take a look at [projects](https://github.com/creationix/luvit/wiki/Projects)
+Take a look at [projects](https://github.com/luvit/luvit/wiki/Projects)
 
 This project moves as fast as *you* the community moves.  Some features required to reach full parity with nodeJS are:
 
