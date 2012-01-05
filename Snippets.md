@@ -221,7 +221,7 @@ _G.join = function(t, s)
 end
 
 _G.has = function(t, s)
-  return rawget(t, s) != nil
+  return rawget(t, s) ~= nil
 end
 
 _G.keys = function(t)
