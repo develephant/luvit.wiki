@@ -1,1 +1,6 @@
-* An experimental collection of middleware layers for luvit: [u-gotta-luvit](https://github.com/dvv/u-gotta-luvit) by [dvv](https://github.com/dvv)
+* Simple test runner: [checkit](https://github.com/dvv/luvit-checkit)
+* Simple HTTP request helper: [curl](https://github.com/dvv/luvit-curl)
+* [OpenSSL bindings](https://github.com/dvv/luvit-crypto)
+* [Unicode bindings](https://github.com/dvv/luvit-unicode)
+* [Static file server](https://github.com/dvv/luvit-static)
+* [Websocket server](https://github.com/dvv/luvit-websocket)
