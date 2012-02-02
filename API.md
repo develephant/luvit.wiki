@@ -29,7 +29,7 @@ This module is for TCP clients and servers
 ## Functions
 
  - `tcp.createServer(callback(socket))`
- - `tcp.connect(host, port, callback(socket))`
+ - `tcp.connect(options, callback(socket))`
 
 ## Classes
 
