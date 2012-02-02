@@ -46,6 +46,7 @@ Not sure that every little class needs it's own module.  Here is a place for sev
  - `core.Handle`
  - `core.Stream`
  - `core.Emitter`
+ - `core.Error`
 
 # pipe
 
