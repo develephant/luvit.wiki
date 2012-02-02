@@ -16,11 +16,11 @@ This module is for creating http clients and servers
 
 TODO: fill out methods for these classes
 
- - `http.ServerRequest`
- - `http.ServerResponse`
- - `http.ClientRequest`
- - `http.ClientResponse`
- - `http.Server`
+ - `http.ServerRequest` > `core.iStream`
+ - `http.ServerResponse` > `core.iStream`
+ - `http.ClientRequest` > `core.iStream`
+ - `http.ClientResponse` > `core.iStream`
+ - `http.Server` > `core.Emitter`
 
 ## tcp
 
@@ -33,9 +33,9 @@ This module is for TCP clients and servers
 
 ### Classes
 
- - `tcp.Tcp` - object around the raw libuv userdata
- - `tcp.Server` - smart Tcp server
- - `tcp.Client` - smart Tcp client
+ - `tcp.Tcp` > `core.Stream` - object around the raw libuv userdata
+ - `tcp.Server` > `tcp.Tcp` - smart Tcp server
+ - `tcp.Client` > `tcp.Tcp` - smart Tcp client
 
 ## core?
 
@@ -43,22 +43,25 @@ Not sure that every little class needs it's own module.  Here is a place for sev
 
 ### Classes
 
- - `core.Handle`
- - `core.Stream`
- - `core.Emitter`
- - `core.Error`
+ - `core.Object`
+ - `core.Emitter` > `core.Object`
+ - `core.iStream` > `core.Emitter`
+ - `core.Handle` > `core.Emitter`
+ - `core.Stream` > `core.Handle`
+ - `core.Error` > `core.Object`
+ - `core.
 
 ## pipe
 
 ### Classes
 
- - `pipe.Pipe`
+ - `pipe.Pipe` > `core.Stream`
 
 ## tty
 
 ### Classes
 
- - `ttp.Tty`
+ - `ttp.Tty` > `core.Stream`
 
 ## process
 
@@ -68,4 +71,4 @@ Not sure that every little class needs it's own module.  Here is a place for sev
 
 ### Classes
 
- - `process.Process`
+ - `process.Process` > `core.Handle`
