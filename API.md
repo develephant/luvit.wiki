@@ -14,13 +14,60 @@ This module is for creating http clients and servers
 
 ### Classes
 
-TODO: fill out methods for these classes
+#### http.ServerRequest
 
- - `http.ServerRequest` > `core.iStream`
- - `http.ServerResponse` > `core.iStream`
- - `http.ClientRequest` > `core.iStream`
- - `http.ClientResponse` > `core.iStream`
- - `http.Server` > `core.Emitter`
+Inherits from `core.iStream`
+
+This is `req` in `http.createServer(callback(req, res))`
+
+Properties:
+
+ - `req.socket` - the actual underlying `tcp.Tcp` instance
+
+#### http.ServerResponse
+
+Inherits from `core.iStream`
+
+This is `res` in `http.createServer(callback(req, res))`
+
+Properties:
+
+ - `res.socket` - the actual underlying `tcp.Tcp` instance
+ - `res.autoDate = true`
+ - `res.autoServer = true`
+ - `res.autoChunkedEncoding = true`
+ - `res.autoContentLength = true`
+ - `res.autoContentType = "text/html"`
+
+Methods:
+
+ - `req:setCode(code)`
+ - `res:setHeader(name, value)`
+ - `res:addHeader(name, value)`
+ - `res:unsetHeader(name)`
+ - `res:flushHead(callback())`
+ - `res:writeHead(code, headers, callback())`
+ - `res:writeContinue(callback())`
+ - `res:write(chunk, callback())`
+ - `res:finish(chunk, callback())`
+
+#### http.ClientRequest
+
+Inherits from `core.iStream`
+
+This is `req` in `res = http.request(options, callback(res))`
+
+#### http.ClientResponse
+
+Inherits from `core.iStream`
+
+This is `req` in `res = http.request(options, callback(res))`
+
+#### http.Server
+
+Inherits from `core.Emitter`
+
+This is the return value of `http.createServer(...)`
 
 ## tcp
 
