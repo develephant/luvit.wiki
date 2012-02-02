@@ -79,19 +79,15 @@ Utility that binds the named method `self[name]` for use as a callback.  The fir
       -- and so forth
     end
 
-### core.iStream
-
-Inherits from `core.Emitter`
-
-This is an abstract interface that works like `core.Stream` but doesn't actually contain a uv struct (it's pure lua)
-
 ### core.Handle
 
 Inherits from `core.Emitter`
 
+This class is never used directly, but is the inheritance chain of all libuv objects.
+
 #### Handle:close()
 
-Wrapper around `uv_close`.  Closes a handle.
+Wrapper around `uv_close`.  Closes a handle. 
 
 #### Handle:setHandler(name, callback(...))
 
@@ -104,6 +100,8 @@ This is used by Emitters to register with native events when the first listener 
 ### core.Stream
 
 Inherits from `core.Handle`
+
+This is also never used directly.  If you want to create a pure Lua stream, subclass or instantiate `core.iStream`.
 
 #### Stream:shutdown()
 
@@ -122,6 +120,14 @@ Inherits from `core.Handle`
 ### core.Error
 
 Inherits from `core.Object`
+
+This is for code that wants structured error messages.
+
+### core.iStream
+
+Inherits from `core.Emitter`
+
+This is an abstract interface that works like `core.Stream` but doesn't actually contain a uv struct (it's pure lua)
 
 ## http
 
