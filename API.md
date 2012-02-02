@@ -1,18 +1,18 @@
 This document is the new proposed API structure.  Once the re-factor is complete, it can be a temporary place for API docs till we get a better system.
 
-# http
+## http
 
 This module is for creating http clients and servers
-## Functions
+### Functions
 
  - `http.createServer(callback(req, res))`
  - `http.request(options, callback(res))`
 
-## Properties
+### Properties
 
  - `http.STATUS_CODES`
 
-## Classes
+### Classes
 
 TODO: fill out methods for these classes
 
@@ -22,50 +22,50 @@ TODO: fill out methods for these classes
  - `http.ClientResponse`
  - `http.Server`
 
-# tcp
+## tcp
 
 This module is for TCP clients and servers
 
-## Functions
+### Functions
 
  - `tcp.createServer(callback(socket))`
  - `tcp.connect(options, callback(socket))`
 
-## Classes
+### Classes
 
  - `tcp.Tcp` - object around the raw libuv userdata
  - `tcp.Server` - smart Tcp server
  - `tcp.Client` - smart Tcp client
 
-# core?
+## core?
 
 Not sure that every little class needs it's own module.  Here is a place for several till I find a better place to put them
 
-## Classes
+### Classes
 
  - `core.Handle`
  - `core.Stream`
  - `core.Emitter`
  - `core.Error`
 
-# pipe
+## pipe
 
-## Classes
+### Classes
 
  - `pipe.Pipe`
 
-# tty
+## tty
 
-## Classes
+### Classes
 
  - `ttp.Tty`
 
-# process
+## process
 
-## Functions
+### Functions
 
  - `process.spawn(command, args, options)`
 
-## Classes
+### Classes
 
  - `process.Process`
