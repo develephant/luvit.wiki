@@ -1,3 +1,4 @@
+* Simple dependency installer: [lui](https://github.com/dvv/luvit-lui)
 * Simple test runner: [checkit](https://github.com/dvv/luvit-checkit)
 * Simple HTTP request helper: [curl](https://github.com/dvv/luvit-curl)
 * [OpenSSL bindings](https://github.com/dvv/luvit-crypto)
