@@ -21,3 +21,16 @@ TODO: fill out methods for these classes
  - `http.ClientRequest`
  - `http.ClientResponse`
  - `http.Server`
+
+# tcp
+
+This module is for TCP clients and servers
+
+## Functions
+
+ - `tcp.createServer(callback(socket))`
+ - `tcp.connect(host, port, callback(socket))`
+
+## Classes
+
+ - `tcp.Tcp`
