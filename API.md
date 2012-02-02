@@ -3,18 +3,16 @@ This document is the new proposed API structure.  Once the re-factor is complete
 ## http
 
 This module is for creating http clients and servers
-### Functions
 
- - `http.createServer(callback(req, res))`
- - `http.request(options, callback(res))`
-
-### Properties
+Properties:
 
  - `http.STATUS_CODES`
 
-### Classes
+### http.createServer(callback(req, res))
 
-#### http.ServerRequest
+### http.request(options, callback(res))
+
+### http.ServerRequest
 
 Inherits from `core.iStream`
 
@@ -24,7 +22,7 @@ Properties:
 
  - `req.socket` - the actual underlying `tcp.Tcp` instance
 
-#### http.ServerResponse
+### http.ServerResponse
 
 Inherits from `core.iStream`
 
@@ -39,31 +37,37 @@ Properties:
  - `res.autoContentLength = true`
  - `res.autoContentType = "text/html"`
 
-Methods:
+#### req:setCode(code)
 
- - `req:setCode(code)`
- - `res:setHeader(name, value)`
- - `res:addHeader(name, value)`
- - `res:unsetHeader(name)`
- - `res:flushHead(callback())`
- - `res:writeHead(code, headers, callback())`
- - `res:writeContinue(callback())`
- - `res:write(chunk, callback())`
- - `res:finish(chunk, callback())`
+#### res:setHeader(name, value)
 
-#### http.ClientRequest
+#### res:addHeader(name, value)
+
+#### res:unsetHeader(name)
+
+#### res:flushHead(callback())
+
+#### res:writeHead(code, headers, callback())
+
+#### res:writeContinue(callback())
+
+#### res:write(chunk, callback())
+
+#### res:finish(chunk, callback())
+
+### http.ClientRequest
 
 Inherits from `core.iStream`
 
 This is `req` in `res = http.request(options, callback(res))`
 
-#### http.ClientResponse
+### http.ClientResponse
 
 Inherits from `core.iStream`
 
 This is `req` in `res = http.request(options, callback(res))`
 
-#### http.Server
+### http.Server
 
 Inherits from `core.Emitter`
 
@@ -73,20 +77,31 @@ This is the return value of `http.createServer(...)`
 
 This module is for TCP clients and servers
 
-### Functions
+### tcp.createServer(callback(socket))
 
- - `tcp.createServer(callback(socket))`
- - `tcp.connect(options, callback(socket))`
+### tcp.connect(options, callback(socket))
 
-### Classes
+### tcp.Tcp
 
- - `tcp.Tcp` > `core.Stream` - object around the raw libuv userdata
- - `tcp.Server` > `tcp.Tcp` - smart Tcp server
- - `tcp.Client` > `tcp.Tcp` - smart Tcp client
+Inherits from `core.Stream`
 
-## core?
+This is the lua object wrapping `uv_tcp`
 
-Not sure that every little class needs it's own module.  Here is a place for several till I find a better place to put them
+### tcp.Server
+
+Inherits from `tcp.Tcp`
+
+This is a smart TCP server
+
+### tcp.Client
+
+Inherits from `tcp.Tcp`
+
+This is a smart TCP client
+
+## core
+
+This module is for various classes and utilities that don't need their own module.
 
 ### Classes
 
