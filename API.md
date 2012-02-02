@@ -1,5 +1,51 @@
 This document is the new proposed API structure.  Once the re-factor is complete, it can be a temporary place for API docs till we get a better system.
 
+## core
+
+This module is for various classes and utilities that don't need their own module.
+
+### core.Object
+
+#### Object:extend()
+
+Creates a new sub-class.
+
+#### Object:new(...)
+
+Creates a new instance and calls `obj:initialize(...)` if there is an initialize method one.
+
+### core.Emitter
+
+Inherits from `core.Object`
+
+#### Emitter:on(name, callback(...))
+
+#### Emitter:once(name, callback(...))
+
+#### Emitter:emit(name, ...)
+
+#### Emitter:removeListener(name, callback(...))
+
+#### Emitter:wrap(name)
+
+### core.iStream
+
+Inherits from `core.Emitter`
+
+This is an abstract interface that works like `core.Stream` but doesn't actually contain a uv struct (it's pure lua)
+
+### core.Handle
+
+Inherits from `core.Emitter`
+
+### core.Stream
+
+Inherits from `core.Handle`
+
+### core.Error
+
+Inherits from `core.Object`
+
 ## http
 
 This module is for creating http clients and servers
@@ -98,52 +144,6 @@ This is a smart TCP server
 Inherits from `tcp.Tcp`
 
 This is a smart TCP client
-
-## core
-
-This module is for various classes and utilities that don't need their own module.
-
-### core.Object
-
-#### Object:extend()
-
-Creates a new sub-class.
-
-#### Object:new(...)
-
-Creates a new instance and calls `obj:initialize(...)` if there is an initialize method one.
-
-### core.Emitter
-
-Inherits from `core.Object`
-
-#### Emitter:on(name, callback(...))
-
-#### Emitter:once(name, callback(...))
-
-#### Emitter:emit(name, ...)
-
-#### Emitter:removeListener(name, callback(...))
-
-#### Emitter:wrap(name)
-
-### core.iStream
-
-Inherits from `core.Emitter`
-
-This is an abstract interface that works like `core.Stream` but doesn't actually contain a uv struct (it's pure lua)
-
-### core.Handle
-
-Inherits from `core.Emitter`
-
-### core.Stream
-
-Inherits from `core.Handle`
-
-### core.Error
-
-Inherits from `core.Object`
 
 ## pipe
 
