@@ -133,7 +133,7 @@ Inherits from `core.Stream`
 
 ## tty
 
-### ttp.Tty
+### tty.Tty
 
 Inherits from `core.Stream`
 
