@@ -1,16 +1,20 @@
-This document is the new proposed API structure.  Once the re-factor is complete, it can be a temporary place for API docs till we get a better system.
+This document is the new proposed API structure.  Once the re-factor is 
+complete, it can be a temporary place for API docs till we get a better system.
 
 ## core
 
-This module is for various classes and utilities that don't need their own module.
+This module is for various classes and utilities that don't need their own
+module.
 
 ### core.Object
 
-This is the most basic object in Luvit.  It provides simple prototypal inheritance and inheritable constructors.  All other objects inherit from this.
+This is the most basic object in Luvit.  It provides simple prototypal
+inheritance and inheritable constructors.  All other objects inherit from this.
 
 #### Object:new(...)
 
-Creates a new instance and calls `obj:initialize(...)` if there is an initialize method one.
+Creates a new instance and calls `obj:initialize(...)` if there is an initialize
+method one.
 
     local Rectangle = Object:extend()
     function Rectangle:initialize(w, h)
@@ -67,7 +71,8 @@ Remove a listener so that it no longer catches events.
 
 #### Emitter:wrap(name)
 
-Utility that binds the named method `self[name]` for use as a callback.  The first argument (`err`) is re-routed to the "error" event instead.
+Utility that binds the named method `self[name]` for use as a callback.  The
+first argument (`err`) is re-routed to the "error" event instead.
 
     local Joystick = Emitter:extend()
     function Joystick:initialize(device)
@@ -83,7 +88,8 @@ Utility that binds the named method `self[name]` for use as a callback.  The fir
 
 Inherits from `core.Emitter`
 
-This class is never used directly, but is the inheritance chain of all libuv objects.
+This class is never used directly, but is the inheritance chain of all libuv
+objects.
 
 #### Handle:close()
 
@@ -91,17 +97,20 @@ Wrapper around `uv_close`.  Closes a handle.
 
 #### Handle:setHandler(name, callback(...))
 
-Set or replace the handler for a native event.  Usually `Emitter:on()` is what you want, not this.
+Set or replace the handler for a native event.  Usually `Emitter:on()` is what
+you want, not this.
 
 #### Handle:addHandlerType(name)
 
-This is used by Emitters to register with native events when the first listener is added.
+This is used by Emitters to register with native events when the first listener
+is added.
 
 ### core.Stream
 
 Inherits from `core.Handle`
 
-This is also never used directly.  If you want to create a pure Lua stream, subclass or instantiate `core.iStream`.
+This is also never used directly.  If you want to create a pure Lua stream,
+subclass or instantiate `core.iStream`.
 
 #### Stream:shutdown()
 
@@ -127,7 +136,8 @@ This is for code that wants structured error messages.
 
 Inherits from `core.Emitter`
 
-This is an abstract interface that works like `core.Stream` but doesn't actually contain a uv struct (it's pure lua)
+This is an abstract interface that works like `core.Stream` but doesn't actually
+contain a uv struct (it's pure lua)
 
 ## http
 
