@@ -103,34 +103,44 @@ This is a smart TCP client
 
 This module is for various classes and utilities that don't need their own module.
 
-### Classes
+### core.Object
 
- - `core.Object`
- - `core.Emitter` > `core.Object`
- - `core.iStream` > `core.Emitter`
- - `core.Handle` > `core.Emitter`
- - `core.Stream` > `core.Handle`
- - `core.Error` > `core.Object`
- - `core.
+### core.Emitter
+
+Inherits from `core.Object`
+
+### core.iStream
+
+Inherits from `core.Emitter`
+
+### core.Handle
+
+Inherits from `core.Emitter`
+
+### core.Stream
+
+Inherits from `core.Handle`
+
+### core.Error
+
+Inherits from `core.Object`
 
 ## pipe
 
-### Classes
+### pipe.Pipe
 
- - `pipe.Pipe` > `core.Stream`
+Inherits from `core.Stream`
 
 ## tty
 
-### Classes
+### ttp.Tty
 
- - `ttp.Tty` > `core.Stream`
+Inherits from `core.Stream`
 
 ## process
 
-### Functions
+### process.spawn(command, args, options)
 
- - `process.spawn(command, args, options)`
+### process.Process
 
-### Classes
-
- - `process.Process` > `core.Handle`
+Inherits from `core.Handle`
