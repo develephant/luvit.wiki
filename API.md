@@ -105,13 +105,33 @@ This module is for various classes and utilities that don't need their own modul
 
 ### core.Object
 
+#### Object:extend()
+
+Creates a new sub-class.
+
+#### Object:new(...)
+
+Creates a new instance and calls `obj:initialize(...)` if there is an initialize method one.
+
 ### core.Emitter
 
 Inherits from `core.Object`
 
+#### Emitter:on(name, callback(...))
+
+#### Emitter:once(name, callback(...))
+
+#### Emitter:emit(name, ...)
+
+#### Emitter:removeListener(name, callback(...))
+
+#### Emitter:wrap(name)
+
 ### core.iStream
 
 Inherits from `core.Emitter`
+
+This is an abstract interface that works like `core.Stream` but doesn't actually contain a uv struct (it's pure lua)
 
 ### core.Handle
 
