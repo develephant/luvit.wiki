@@ -33,4 +33,38 @@ This module is for TCP clients and servers
 
 ## Classes
 
- - `tcp.Tcp`
+ - `tcp.Tcp` - object around the raw libuv userdata
+ - `tcp.Server` - smart Tcp server
+ - `tcp.Client` - smart Tcp client
+
+# core?
+
+Not sure that every little class needs it's own module.  Here is a place for several till I find a better place to put them
+
+## Classes
+
+ - `core.Handle`
+ - `core.Stream`
+ - `core.Emitter`
+
+# pipe
+
+## Classes
+
+ - `pipe.Pipe`
+
+# tty
+
+## Classes
+
+ - `ttp.Tty`
+
+# process
+
+## Functions
+
+ - `process.spawn(command, args, options)`
+
+## Classes
+
+ - `process.Process`
