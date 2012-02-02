@@ -6,27 +6,78 @@ This module is for various classes and utilities that don't need their own modul
 
 ### core.Object
 
-#### Object:extend()
-
-Creates a new sub-class.
+This is the most basic object in Luvit.  It provides simple prototypal inheritance and inheritable constructors.  All other objects inherit from this.
 
 #### Object:new(...)
 
 Creates a new instance and calls `obj:initialize(...)` if there is an initialize method one.
 
+    local Rectangle = Object:extend()
+    function Rectangle:initialize(w, h)
+      self.w = w
+      self.h = h
+    end
+    function Rectangle:getArea()
+      return self.w * self.h
+    end
+    local rect = Rectangle:new(3, 4)
+    p(rect:getArea())
+
+#### Object:extend()
+
+Creates a new sub-class.
+
+    local Square = Rectangle:extend()
+    function Square:initialize(w)
+      self.w = w
+      self.h = h
+    end
+
 ### core.Emitter
 
 Inherits from `core.Object`
 
+This class can be used directly whenever an event emitter is needed.
+
+    local emitter = Emitter:new()
+    emitter:on('foo', p)
+    emitter:emit('foo', 1, 2, 3)
+
+Also it can easily be sub-classed.
+
+    local Custom = Emitter:extend()
+    local c = Custom:new()
+    c:on('bar', onBar)
+
 #### Emitter:on(name, callback(...))
+
+Adds an event listener (`callback`) for the named event `name`.
 
 #### Emitter:once(name, callback(...))
 
+Same as `Emitter:on` except it de-registers itself after the first event.
+
 #### Emitter:emit(name, ...)
+
+Emit a named event to all listeners with optional data argument(s).
 
 #### Emitter:removeListener(name, callback(...))
 
+Remove a listener so that it no longer catches events.
+
 #### Emitter:wrap(name)
+
+Utility that binds the named method `self[name]` for use as a callback.  The first argument (`err`) is re-routed to the "error" event instead.
+
+    local Joystick = Emitter:extend()
+    function Joystick:initialize(device)
+      self:wrap("onOpen")
+      FS.open(device, self.onOpen)
+    end
+    
+    function Joystick:onOpen(fd)
+      -- and so forth
+    end
 
 ### core.iStream
 
@@ -38,9 +89,35 @@ This is an abstract interface that works like `core.Stream` but doesn't actually
 
 Inherits from `core.Emitter`
 
+#### Handle:close()
+
+Wrapper around `uv_close`.  Closes a handle.
+
+#### Handle:setHandler(name, callback(...))
+
+Set or replace the handler for a native event.  Usually `Emitter:on()` is what you want, not this.
+
+#### Handle:addHandlerType(name)
+
+This is used by Emitters to register with native events when the first listener is added.
+
 ### core.Stream
 
 Inherits from `core.Handle`
+
+#### Stream:shutdown()
+
+#### Stream:listen(callback())
+
+#### Stream:accept(otherStream)
+
+#### Stream:readStart()
+
+#### Stream:readStop()
+
+#### Stream:write(chunk, callback())
+
+#### Stream:pipe(otherStream)
 
 ### core.Error
 
