@@ -1,3 +1,5 @@
+This is the real API docs as output by `make api` in the luvit source.
+
 ## buffer
 
 ### buffer.Buffer
