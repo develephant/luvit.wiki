@@ -1,41 +1,49 @@
-This document is the new proposed API structure.  Once the re-factor is 
-complete, it can be a temporary place for API docs till we get a better system.
+## buffer
+
+### buffer.Buffer
+
+Inherits from `Object`
+
+#### Buffer:initialize(length)
+
+#### Buffer:inspect()
+
+#### Buffer:readInt16BE(offset)
+
+#### Buffer:readInt16LE(offset)
+
+#### Buffer:readInt32BE(offset)
+
+#### Buffer:readInt32LE(offset)
+
+#### Buffer:readInt8(offset)
+
+#### Buffer:readUInt16BE(offset)
+
+#### Buffer:readUInt16LE(offset)
+
+#### Buffer:readUInt32BE(offset)
+
+#### Buffer:readUInt32LE(offset)
+
+#### Buffer:readUInt8(offset)
+
+## childprocess
+
+### childprocess.Process
+
+Inherits from `core.Handle`
+
+#### Process:initialize(command, args, options)
+
+#### Process:kill(signal)
+
+### childprocess.spawn(...)
 
 ## core
 
 This module is for various classes and utilities that don't need their own
 module.
-
-### core.Object
-
-This is the most basic object in Luvit.  It provides simple prototypal
-inheritance and inheritable constructors.  All other objects inherit from this.
-
-#### Object:new(...)
-
-Creates a new instance and calls `obj:initialize(...)` if there is an initialize
-method one.
-
-    local Rectangle = Object:extend()
-    function Rectangle:initialize(w, h)
-      self.w = w
-      self.h = h
-    end
-    function Rectangle:getArea()
-      return self.w * self.h
-    end
-    local rect = Rectangle:new(3, 4)
-    p(rect:getArea())
-
-#### Object:extend()
-
-Creates a new sub-class.
-
-    local Square = Rectangle:extend()
-    function Square:initialize(w)
-      self.w = w
-      self.h = h
-    end
 
 ### core.Emitter
 
@@ -53,19 +61,23 @@ Also it can easily be sub-classed.
     local c = Custom:new()
     c:on('bar', onBar)
 
-#### Emitter:on(name, callback(...))
-
-Adds an event listener (`callback`) for the named event `name`.
-
-#### Emitter:once(name, callback(...))
-
-Same as `Emitter:on` except it de-registers itself after the first event.
-
 #### Emitter:emit(name, ...)
 
 Emit a named event to all listeners with optional data argument(s).
 
-#### Emitter:removeListener(name, callback(...))
+#### Emitter:missingHandlerType(name, ...)
+
+By default, and error events that are not listened for should thow errors
+
+#### Emitter:on(name, callback)
+
+Adds an event listener (`callback`) for the named event `name`.
+
+#### Emitter:once(name, callback)
+
+Same as `Emitter:on` except it de-registers itself after the first event.
+
+#### Emitter:removeListener(name, callback)
 
 Remove a listener so that it no longer catches events.
 
@@ -79,10 +91,18 @@ first argument (`err`) is re-routed to the "error" event instead.
       self:wrap("onOpen")
       FS.open(device, self.onOpen)
     end
-    
+
     function Joystick:onOpen(fd)
       -- and so forth
     end
+
+### core.Error
+
+Inherits from `core.Object`
+
+This is for code that wants structured error messages.
+
+#### Error:initialize(message)
 
 ### core.Handle
 
@@ -91,46 +111,74 @@ Inherits from `core.Emitter`
 This class is never used directly, but is the inheritance chain of all libuv
 objects.
 
-#### Handle:close()
-
-Wrapper around `uv_close`.  Closes a handle. 
-
-#### Handle:setHandler(name, callback(...))
-
-Set or replace the handler for a native event.  Usually `Emitter:on()` is what
-you want, not this.
-
 #### Handle:addHandlerType(name)
 
 This is used by Emitters to register with native events when the first listener
 is added.
 
+#### Handle:close()
+
+Wrapper around `uv_close`. Closes the underlying file descriptor of a handle.
+
+#### Handle:setHandler(name, callback)
+
+Set or replace the handler for a native event.  Usually `Emitter:on()` is what
+you want, not this.
+
+### core.Object
+
+This is the most basic object in Luvit. It provides simple prototypal
+inheritance and inheritable constructors. All other objects inherit from this.
+
+#### Object:create()
+
+Create a new instance of this object
+
+#### Object:extend()
+
+Creates a new sub-class.
+
+    local Square = Rectangle:extend()
+    function Square:initialize(w)
+      self.w = w
+      self.h = h
+    end
+
+#### Object:new(...)
+
+Creates a new instance and calls `obj:initialize(...)` if it exists.
+
+    local Rectangle = Object:extend()
+    function Rectangle:initialize(w, h)
+      self.w = w
+      self.h = h
+    end
+    function Rectangle:getArea()
+      return self.w * self.h
+    end
+    local rect = Rectangle:new(3, 4)
+    p(rect:getArea())
+
 ### core.Stream
 
 Inherits from `core.Handle`
 
-This is also never used directly.  If you want to create a pure Lua stream,
-subclass or instantiate `core.iStream`.
+This is never used directly.  If you want to create a pure Lua stream, subclass
+or instantiate `core.iStream`.
 
-#### Stream:shutdown()
+#### Stream:accept(other_stream)
 
-#### Stream:listen(callback())
+#### Stream:listen(callback)
 
-#### Stream:accept(otherStream)
+#### Stream:pipe(target)
 
 #### Stream:readStart()
 
 #### Stream:readStop()
 
-#### Stream:write(chunk, callback())
+#### Stream:shutdown()
 
-#### Stream:pipe(otherStream)
-
-### core.Error
-
-Inherits from `core.Object`
-
-This is for code that wants structured error messages.
+#### Stream:write(chunk, callback)
 
 ### core.iStream
 
@@ -139,121 +187,298 @@ Inherits from `core.Emitter`
 This is an abstract interface that works like `core.Stream` but doesn't actually
 contain a uv struct (it's pure lua)
 
-## http
+## dns
 
-This module is for creating http clients and servers
+### dns.isIp(ip)
 
-Properties:
+### dns.isIpV4(ip)
 
- - `http.STATUS_CODES`
+### dns.isIpV6(ip)
 
-### http.createServer(callback(req, res))
+### dns.lookup(domain, family, callback)
 
-### http.request(options, callback(res))
+### dns.resolve(domain, rrtype, callback)
 
-### http.ServerRequest
+### dns.resolve4(domain, callback)
 
-Inherits from `core.iStream`
+### dns.resolve6(domain, callback)
 
-This is `req` in `http.createServer(callback(req, res))`
+### dns.resolveCname(domain, callback)
 
-Properties:
+### dns.resolveMx(domain, callback)
 
- - `req.socket` - the actual underlying `tcp.Tcp` instance
+### dns.resolveNs(domain, callback)
 
-### http.ServerResponse
+### dns.resolveSrv(domain, callback)
 
-Inherits from `core.iStream`
+### dns.resolveTxt(domain, callback)
 
-This is `res` in `http.createServer(callback(req, res))`
+### dns.reverse(ip, callback)
 
-Properties:
+### fiber.new(fn)
 
- - `res.socket` - the actual underlying `tcp.Tcp` instance
- - `res.autoDate = true`
- - `res.autoServer = true`
- - `res.autoChunkedEncoding = true`
- - `res.autoContentLength = true`
- - `res.autoContentType = "text/html"`
+## fs
 
-#### req:setCode(code)
+### fs.Watcher
 
-#### res:setHeader(name, value)
+Inherits from `core.Handle`
 
-#### res:addHeader(name, value)
+#### Watcher:initialize(path)
 
-#### res:unsetHeader(name)
+### fs.createReadStream(path, options)
 
-#### res:flushHead(callback())
+TODO: Implement backpressure here and in tcp streams
 
-#### res:writeHead(code, headers, callback())
+### fs.createWriteStream(path, options)
 
-#### res:writeContinue(callback())
+### fs.exists(path, callback)
 
-#### res:write(chunk, callback())
+### fs.existsSync(path)
 
-#### res:finish(chunk, callback())
+### fs.readFile(path, callback)
 
-### http.ClientRequest
+### fs.readFileSync(path)
 
-Inherits from `core.iStream`
+### fs.writeFile(path, data, callback)
 
-This is `req` in `res = http.request(options, callback(res))`
-
-### http.ClientResponse
+### http.Request
 
 Inherits from `core.iStream`
 
-This is `req` in `res = http.request(options, callback(res))`
+#### Request:close(...)
 
-### http.Server
+#### Request:initialize(socket)
+
+### http.Response
+
+Inherits from `core.iStream`
+
+#### Response:addHeader(name, value)
+
+allows duplicate headers.  Returns the index it was inserted at
+
+#### Response:close(...)
+
+#### Response:finish(chunk, callback)
+
+#### Response:flushHead(callback)
+
+#### Response:initialize(socket)
+
+#### Response:setCode(code)
+
+#### Response:setHeader(name, value)
+
+This sets a header, replacing any header with the same name (case insensitive)
+
+#### Response:unsetHeader(name)
+
+Removes a set header.  Cannot remove headers added with :addHeader
+
+#### Response:write(chunk, callback)
+
+#### Response:writeContinue(callback)
+
+#### Response:writeHead(code, headers, callback)
+
+### http.createServer(host, port, onConnection)
+
+### http.request(options, callback)
+
+## json = {
+
+### json.parse(string, options)
+
+### json.streamingParser(callback, options)
+
+### json.stringify(value, options)
+
+## mime
+
+### mime.getType(path)
+
+## net
+
+### net.Server
 
 Inherits from `core.Emitter`
 
-This is the return value of `http.createServer(...)`
+#### Server:close()
 
-## tcp
+#### Server:initialize(...)
 
-This module is for TCP clients and servers
+#### Server:listen(port, ... --[[ ip, callback --]] )
 
-### tcp.createServer(callback(socket))
+### net.Socket
 
-### tcp.connect(options, callback(socket))
+Inherits from `core.Emitter`
 
-### tcp.Tcp
+#### Socket:_connect(address, port, addressType)
 
-Inherits from `core.Stream`
+#### Socket:close()
 
-This is the lua object wrapping `uv_tcp`
+#### Socket:connect(port, host, callback)
 
-### tcp.Server
+#### Socket:initialize()
 
-Inherits from `tcp.Tcp`
+#### Socket:pipe(destination)
 
-This is a smart TCP server
+#### Socket:setTimeout(msecs, callback)
 
-### tcp.Client
+#### Socket:write(data, callback)
 
-Inherits from `tcp.Tcp`
+### path.basename(filepath, expected_ext)
 
-This is a smart TCP client
+### path.dirname(filepath)
+
+### path.extname(filepath)
+
+### path.join(...)
+
+### path.normalize(filepath)
+
+### path.resolve(root, filepath)
 
 ## pipe
 
 ### pipe.Pipe
 
-Inherits from `core.Stream`
+Inherits from `Stream`
+
+#### Pipe:bind(name)
+
+#### Pipe:connect(name)
+
+#### Pipe:initialize(ipc)
+
+#### Pipe:open(fd)
+
+## querystring
+
+querystring helpers
+
+### querystring.parse(str, sep, eq)
+
+parse querystring into table. urldecode tokens
+
+### querystring.urldecode(str)
+
+### querystring.urlencode(str)
+
+### repl.evaluateLine(line)
+
+### repl.start()
+
+### stack.compose(...)
+
+Build a composite stack made of several layers
+
+### stack.errorHandler(req, res, err)
+
+### stack.mount(mountpoint, ...)
+
+Mounts a substack app at a url subtree
+
+### stack.stack(...)
+
+### stack.translate(mountpoint, matchpoint, ...)
+
+## tcp
+
+### tcp.Tcp
+
+Inherits from `Stream`
+
+#### Tcp:bind(host, port)
+
+#### Tcp:bind6(host, port)
+
+#### Tcp:connect(ip_address, port)
+
+#### Tcp:connect6(ip_address, port)
+
+#### Tcp:getpeername()
+
+#### Tcp:getsockname()
+
+#### Tcp:initialize()
+
+#### Tcp:keepalive(enable, delay)
+
+#### Tcp:nodelay(enable)
+
+## timer
+
+### timer.Timer
+
+Inherits from `Handle`
+
+#### Timer:again()
+
+#### Timer:getRepeat()
+
+#### Timer:initialize()
+
+#### Timer:setRepeat(interval)
+
+#### Timer:start(timeout, interval, callback)
+
+#### Timer:stop()
+
+### timer.clearTimer(timer)
+
+### timer.setInterval(period, callback, ...)
+
+### timer.setTimeout(duration, callback, ...)
 
 ## tty
 
 ### tty.Tty
 
-Inherits from `core.Stream`
+Inherits from `Stream`
 
-## process
+#### Tty:getWinsize()
 
-### process.spawn(command, args, options)
+#### Tty:initialize(fd, readable)
 
-### process.Process
+#### Tty:setMode(mode)
 
-Inherits from `core.Handle`
+### tty.resetMode()
+
+## udp
+
+### udp.Udp
+
+Inherits from `Handle`
+
+#### Udp:bind(host, port)
+
+#### Udp:bind6(host, port)
+
+#### Udp:getsockname()
+
+#### Udp:initialize()
+
+#### Udp:recvStart()
+
+#### Udp:recvStop()
+
+#### Udp:send(...)
+
+#### Udp:send6(...)
+
+#### Udp:setMembership(multicast_addr, interface_addr, option)
+
+## url
+
+### url.parse(url)
+
+## utils
+
+### utils.bind(fun, self, ...)
+
+### utils.color(color_name)
+
+### utils.colorize(color_name, string, reset_name)
+
+### utils.dump(o, depth)
