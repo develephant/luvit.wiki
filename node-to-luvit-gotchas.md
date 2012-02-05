@@ -1,6 +1,6 @@
 While luvit has a similar api to `node` here are things to look for when converting code.
 
-* Arrays and Hashtables is a variant type `table`
+* Arrays and Hashtables is a single variant type `table`
 * Arrays start at index 1
 * The directory catalog `index.js` is `init.lua`
 * `path.exists`, `path.existsSync` are `fs.exists`, `fs.existsSync` respectively
