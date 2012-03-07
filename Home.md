@@ -5,7 +5,7 @@ Take a look at [projects](https://github.com/luvit/luvit/wiki/Projects)
 This project moves as fast as *you* the community moves.  Some features required to reach full parity with nodeJS are:
 
  - HTTPS/TLS and all the rest of what openssl bindings bring.
- - Working UDP.  There is some, but I don't know if it works, and libuv is still incomplete too. (no multicast I think)
+ - Working UDP.  There is some, but I don't know if it works.
  - DNS.  Currently all host names have to be ip addresses.  We need to bind against c-ares through libuv so that any hostname can be used.
  - Proper streams.  Our streams are primitive.  There isn't proper back-pressure or error propagating.  ALso note this in an evolving API in node as well, so it's a moving target.
 
