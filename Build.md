@@ -14,4 +14,4 @@ Building in OSX
 
 Bundle
 
-``$ make bundle
+`$ make bundle`
