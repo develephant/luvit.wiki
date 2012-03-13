@@ -8,3 +8,5 @@
 * [Static file server](https://github.com/dvv/luvit-static)
 * [Websocket server](https://github.com/dvv/luvit-websocket)
 * Rake-like build utility: [luv](https://github.com/mgutz/luv)
+* MySQL binding: [luvit-mysql](https://github.com/kengonakajima/luvit-mysql)
+* Fast MessagePack: [lua-msgpack-native](https://github.com/kengonakajima/lua-msgpack-native)
