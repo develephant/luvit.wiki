@@ -3,6 +3,7 @@
 
 ### Databases
 * [luvit-mysql](https://github.com/kengonakajima/luvit-mysql) - MySQL binding
+* [luvit-redis](https://github.com/twojcik/luvit-redis) - redis bindings
 
 ### HTTP
 * [curl](https://github.com/dvv/luvit-curl) - Simple HTTP request helper
