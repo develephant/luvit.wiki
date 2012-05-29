@@ -1,11 +1,27 @@
-* Luvit Module Manager [lum](https://github.com/radare/lum)
-* IRC Client Library [luvit-irc](https://github.com/radare/luvit-irc)
-* Simple dependency installer: [lui](https://github.com/dvv/luvit-lui)
-* Simple test runner: [checkit](https://github.com/dvv/luvit-checkit)
-* Simple HTTP request helper: [curl](https://github.com/dvv/luvit-curl)
-* [Unicode bindings](https://github.com/dvv/luvit-unicode)
+### Build
+* [luv](https://github.com/mgutz/luv) - Rake-like build utility
+
+### Databases
+* [luvit-mysql](https://github.com/kengonakajima/luvit-mysql) - MySQL binding
+
+### HTTP
+* [curl](https://github.com/dvv/luvit-curl) - Simple HTTP request helper
 * [Static file server](https://github.com/dvv/luvit-static)
 * [Websocket server](https://github.com/dvv/luvit-websocket)
-* Rake-like build utility: [luv](https://github.com/mgutz/luv)
-* MySQL binding: [luvit-mysql](https://github.com/kengonakajima/luvit-mysql)
-* Fast MessagePack: [lua-msgpack-native](https://github.com/kengonakajima/lua-msgpack-native)
+
+### Internet Protocols
+* [luvit-irc](https://github.com/radare/luvit-irc) - IRC Client Library 
+* [lua-msgpack-native](https://github.com/kengonakajima/lua-msgpack-native) - Fast MessagePack
+
+### Middleware
+* [rounded](https://github.com/yields/rounded) - Connect middleware
+
+### Misc
+* [Unicode bindings](https://github.com/dvv/luvit-unicode)
+
+### Modules 
+* [lum](https://github.com/radare/lum) - Luvit Module Manager 
+* [lui](https://github.com/dvv/luvit-lui) - Simple dependency installer
+
+### Testing
+* [checkit](https://github.com/dvv/luvit-checkit) - simple test runner
