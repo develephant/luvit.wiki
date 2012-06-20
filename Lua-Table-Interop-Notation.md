@@ -1,4 +1,4 @@
-This document describes the strict subset of Lua that works as a great data interchange format.  The idea is similar to JSON from JavaScript, but based on Lua syntax and semantics.
+This document describes the strict subset of Lua that works as a great data interchange format.  The idea is similar to JSON from JavaScript, but based on Lua syntax and semantics.  When saved to disk, the extension is ".ltin" and the mime type is "application/ltin".  This is written as LTIN format (pronounced el-tin).
 
 ## Table
 
