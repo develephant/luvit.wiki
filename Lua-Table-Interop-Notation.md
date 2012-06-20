@@ -41,11 +41,11 @@ Numbers can be in decimal format or hex format if prefixed by `0x`.  Hex format 
 
 ### String
 
-This is a normal lua string
+This is a normal lua string.  TODO: document for people who don't know lua.
 
 ### Multi-Line String
 
-This is a normal lua multiline string
+This is a normal lua multiline string. TODO: document for people who don't know lua.
 
 ## Comment
 
