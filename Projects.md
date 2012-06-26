@@ -25,4 +25,5 @@
 * [lui](https://github.com/dvv/luvit-lui) - Simple dependency installer
 
 ### Testing
+* [bourbon](https://github.com/racker/luvit-bourbon) - async test runner
 * [checkit](https://github.com/dvv/luvit-checkit) - simple test runner
