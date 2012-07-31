@@ -24,6 +24,7 @@
 ### Modules 
 * [lum](https://github.com/radare/lum) - Luvit Module Manager 
 * [lui](https://github.com/dvv/luvit-lui) - Simple dependency installer
+* [luvit-async](https://github.com/racker/luvit-async) - Port of https://github.com/caolan/async
 
 ### Testing
 * [bourbon](https://github.com/racker/luvit-bourbon) - async test runner
