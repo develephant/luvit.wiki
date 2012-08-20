@@ -40,6 +40,18 @@ end
 return NewSchool
 ```
 
+* DO NOT use one line if statements. DO use multi-line if statements.
+
+```
+-- No Good
+if err then return err end
+
+-- Good
+if err then
+  return err
+end
+```
+
 * ?? File naming conventions are inconsistent. Should not be snake_case as they are modules.
 * ?? How should `require` modules be named? eg `Util = require('util')` or `util = require('util')`
 * ?? Should single quotes be preferred over double quotes?
