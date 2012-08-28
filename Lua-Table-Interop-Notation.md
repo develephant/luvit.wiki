@@ -49,8 +49,8 @@ For convenience, when the opening long bracket is immediately followed by a newl
      a = 'alo\n123"'
      a = "alo\n123\""
      a = '\97lo\10\04923"'
-     a = [[alo
-     123"]]
+     a = [=[alo
+     123"]=]
      a = [==[
      alo
      123"]==]
