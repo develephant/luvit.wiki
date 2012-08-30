@@ -20,7 +20,7 @@
 ### Misc
 * [Unicode bindings](https://github.com/dvv/luvit-unicode)
 * [Base64 encoder/decoder](https://github.com/kengonakajima/luvit-base64)
-* [systemd journal](https://github.com/philips/luvit-systemd-journal)
+* [systemd journal](https://github.com/philips/luvit-systemd-journal) - write rich key/value logs to the [systemd journal](http://0pointer.de/public/systemd-man/systemd.journal-fields.html)
 
 ### Modules 
 * [lum](https://github.com/radare/lum) - Luvit Module Manager 
