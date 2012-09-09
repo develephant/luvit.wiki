@@ -21,6 +21,7 @@
 * [Unicode bindings](https://github.com/dvv/luvit-unicode)
 * [Base64 encoder/decoder](https://github.com/kengonakajima/luvit-base64)
 * [systemd journal](https://github.com/philips/luvit-systemd-journal) - write rich key/value logs to the [systemd journal](http://0pointer.de/public/systemd-man/systemd.journal-fields.html)
+* [luvit-future](https://github.com/AndrewTsao/luvit-future) - Port of [Dart Future](http://api.dartlang.org/docs/continuous/dart_core/Future.html)
 
 ### Modules 
 * [lum](https://github.com/radare/lum) - Luvit Module Manager 
