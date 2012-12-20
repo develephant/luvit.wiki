@@ -4,7 +4,6 @@ Take a look at [projects](https://github.com/luvit/luvit/wiki/Projects)
 
 This project moves as fast as *you* the community moves.  Some features required to reach full parity with nodeJS are:
 
- - Working UDP.  There is some, but I don't know if it works.
  - Proper streams.  Our streams are primitive.  There isn't proper back-pressure or error propagating.  Also note this in an evolving API in node as well, so it's a moving target.
  - ZLib support (GZIP/Gunzip streams) (work in progress by dvv)
 
