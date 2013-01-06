@@ -29,6 +29,7 @@ The following keywords are reserved and cannot be used as names:
 * false
 * for
 * function
+* goto
 * if
 * in
 * local
