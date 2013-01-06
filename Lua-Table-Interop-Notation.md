@@ -49,6 +49,11 @@ If the key is some other value, it must be wrapped in `[` and `]` and may then c
 
 Value can be any lua primitive including Table as described above.
 
+### Boolean literals:
+
+*     true
+*     false
+
 ### Number
 
 A numerical constant can be written with an optional decimal part and an optional decimal exponent. Lua also accepts integer hexadecimal constants, by prefixing them with '0x'. Examples of valid numerical constants are
