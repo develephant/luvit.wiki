@@ -32,7 +32,6 @@ The following keywords are reserved and cannot be used as names:
 * if
 * in
 * local
-* nil
 * not
 * or
 * repeat
@@ -46,6 +45,10 @@ If the key is some other value, it must be wrapped in `[` and `]` and may then c
 ## Value
 
 Value can be any lua primitive including Table as described above.
+
+### Nil
+
+A literal `nil`; symbolises the lack of a value.
 
 ### Boolean literals:
 
