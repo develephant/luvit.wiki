@@ -26,7 +26,6 @@ The following keywords are reserved and cannot be used as names:
 * else
 * elseif
 * end
-* false
 * for
 * function
 * goto
@@ -39,7 +38,6 @@ The following keywords are reserved and cannot be used as names:
 * repeat
 * return
 * then
-* true
 * until
 * while
 
