@@ -20,10 +20,27 @@ Names (also called identifiers) in Lua can be any string of letters, digits, and
 
 The following keywords are reserved and cannot be used as names:
 
-     and       break     do        else      elseif
-     end       false     for       function  if
-     in        local     nil       not       or
-     repeat    return    then      true      until     while
+* and
+* break
+* do
+* else
+* elseif
+* end
+* false
+* for
+* function
+* if
+* in
+* local
+* nil
+* not
+* or
+* repeat
+* return
+* then
+* true
+* until
+* while
 
 If the key is some other value, it must be wrapped in `[` and `]` and may then contain any valid LTIN value including another table.
 
