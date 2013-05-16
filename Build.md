@@ -3,7 +3,7 @@ Build on Windows7 (x64)
 1. install git on windows
 2. install python2
 3. git clone git://github.com/luvit/luvit.git --recursive
-4. open command shell ; cd luvit/tools/gyp then python setup.py intall
+4. open command shell ; cd luvit/tools/gyp then python setup.py install
 5. open command shell ; cd luvit/ then
 
     python configure
