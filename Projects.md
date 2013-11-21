@@ -15,7 +15,7 @@
 * [lua-msgpack-native](https://github.com/kengonakajima/lua-msgpack-native) - Fast MessagePack
 
 ### Middleware
-* [rounded](https://github.com/yields/rounded) - Connect middleware
+* [luvit-app](https://github.com/dvv/luvit-app) - Middlewares and helpers to run web servers under Luvit
 
 ### Misc
 * [Unicode bindings](https://github.com/dvv/luvit-unicode)
