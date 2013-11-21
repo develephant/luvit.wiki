@@ -27,6 +27,8 @@
 * [lum](https://github.com/radare/lum) - Luvit Module Manager 
 * [lui](https://github.com/dvv/luvit-lui) - Simple dependency installer
 * [luvit-async](https://github.com/racker/luvit-async) - Port of https://github.com/caolan/async
+* [underscore-lua](https://github.com/jtarchie/underscore-lua) - Port of https://github.com/jashkenas/underscore
+* [functional-lua](https://bitbucket.org/luafunctional/lua-functional) - Helpers to write lua in a functional style
 
 ### Testing
 * [bourbon](https://github.com/racker/luvit-bourbon) - async test runner
