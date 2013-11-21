@@ -29,6 +29,7 @@
 * [luvit-async](https://github.com/racker/luvit-async) - Port of https://github.com/caolan/async
 * [underscore-lua](https://github.com/jtarchie/underscore-lua) - Port of https://github.com/jashkenas/underscore
 * [functional-lua](https://bitbucket.org/luafunctional/lua-functional) - Helpers to write lua in a functional style
+* [luvit-heart](https://github.com/ioddly/luvit-heart) - tiny web framework that provides a little sugar for dealing with HTTP requests and responses.
 
 ### Testing
 * [bourbon](https://github.com/racker/luvit-bourbon) - async test runner
