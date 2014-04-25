@@ -9,6 +9,7 @@
 * [curl](https://github.com/dvv/luvit-curl) - Simple HTTP request helper
 * [Static file server](https://github.com/dvv/luvit-static)
 * [Websocket server](https://github.com/dvv/luvit-websocket)
+* [luvit-btce](https://github.com/evandro92/luvit-btce) - BTC-E Trading API
 
 ### Internet Protocols
 * [luvit-irc](https://github.com/radare/luvit-irc) - IRC Client Library 
