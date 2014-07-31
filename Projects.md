@@ -10,6 +10,7 @@
 * [Static file server](https://github.com/dvv/luvit-static)
 * [Websocket server](https://github.com/dvv/luvit-websocket)
 * [luvit-btce](https://github.com/evandro92/luvit-btce) - BTC-E Trading API
+* [sltluv](https://github.com/james2doyle/sltluv) - slt2 (Simple Lua Templates) but for luvit
 
 ### Internet Protocols
 * [luvit-irc](https://github.com/radare/luvit-irc) - IRC Client Library 
