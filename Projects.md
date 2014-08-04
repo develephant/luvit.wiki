@@ -25,6 +25,7 @@
 * [Base64 encoder/decoder](https://github.com/kengonakajima/luvit-base64)
 * [systemd journal](https://github.com/philips/luvit-systemd-journal) - write rich key/value logs to the [systemd journal](http://0pointer.de/public/systemd-man/systemd.journal-fields.html)
 * [luvit-future](https://github.com/AndrewTsao/luvit-future) - Port of [Dart Future](http://api.dartlang.org/docs/continuous/dart_core/Future.html)
+* [Lico](https://github.com/james2doyle/Lico) - Flat-File Markdown blogging system based on Pico
 
 ### Dependency managers
 * [npm](https://npmjs.org) - For luvit versions - ``>= 0.8.2`` ([thoughts](https://github.com/virgo-agent-toolkit/luvit-pkg/issues/2))
