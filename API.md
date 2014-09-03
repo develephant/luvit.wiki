@@ -34,7 +34,7 @@ Creates a new sub-class.
     local Square = Rectangle:extend()
     function Square:initialize(w)
       self.w = w
-      self.h = h
+      self.h = w
     end
 
 ### core.Emitter
