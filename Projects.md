@@ -41,6 +41,7 @@
 * [luvit-querystring](https://github.com/luvitrocks/luvit-querystring) - Querystring helper functions for luvit.io
 * [luvit-stream](https://github.com/virgo-agent-toolkit/luvit-stream) - Stream interface in luvit.io
 * [luvit-set](https://github.com/wscherphof/luvit-set) - Straightforward Lua Set library for luvit.io
+* [luvstache](https://github.com/james2doyle/luvstache) - Mustache templates for luvit.io
 
 ### Testing
 * [luvit-test](https://github.com/wscherphof/luvit-test) - Test runner from Luvit, in a modular package
