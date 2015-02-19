@@ -250,10 +250,8 @@ Inherits from `core.Stream`
 
 Inherits from `core.Stream`
 
-## process
+## childprocess
 
-### process.spawn(command, args, options)
+### childProcess.spawn(command, args, options)
 
-### process.Process
-
-Inherits from `core.Handle`
+### childProcess.execFile(command, args, options, callback)
