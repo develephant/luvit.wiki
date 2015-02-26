@@ -31,6 +31,12 @@ rm refs/tags/creationix/bad-idea/v0.1.2
 
 There is a manual backup of the data at https://github.com/luvit/lit-backup/.
 
+If you have deleted tags and wish to delete them from the github backup, run this before pushing new tags:
+
+```sh
+cat tags | sed -e 's/.*refs\/tags\/\(.*[0-9]\)$/:\1/' | grep -v '{}' | xargs git push origin
+```
+
 To push to this, log in as the lit user and push the tags to upstream.
 
 ```sh
