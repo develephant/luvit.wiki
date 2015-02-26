@@ -18,7 +18,7 @@ To see what needs version bumping, run this from the luvit git tree:
 lit add deps/*
 ```
 
-This will attempt to add all the deps.  It will sync with the upstream to pull down and new versions of packages not found in your local database.  It will then import the packages from disk and try to sign and add them.
+This will attempt to add all the deps.  It will sync with the upstream to pull down any new versions of packages not found in your local database.  It will then import the packages from disk and try to sign and add them.
 
 If a version already exists it will crash with a message telling you to bump the version.  Once you're bumped to an appropriate version and recorded the changes to the changelog, repeat the step above to see what else was changed.
 
@@ -44,9 +44,11 @@ lit publish deps/* .
 
 Commit the version bump and create a signed annotated tag containing the changes for this version in it's body.
 
-Push the branch and the tags to githib.
+Push the branch and the tags to github.
 
 ```sh
 git push
 git push --tags
 ```
+
+Celebrate the release!  Announce on twitter, irc, workroom, etc.
