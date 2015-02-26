@@ -1,3 +1,5 @@
+The central repository is a normal `lit serve` process running on a server.
+
 # Deploying a Lit Update
 
 To deploy an lit update, you only need to login to the `lit.luvit.io` machine with any sudo enabled user.  Then update lit and run the deploy target.
@@ -11,10 +13,7 @@ make deploy
 
 This will build a new lit binary, install it to `/usr/local/bin` and restart the `lit` systemd service.
 
-
 # Lit User
-
-The central repository is a normal `lit serve` process running on a server.
 
 The lit server is being run as the `lit` user.  It has a custom config file at `/home/lit/lit-config` containing just one line:
 
