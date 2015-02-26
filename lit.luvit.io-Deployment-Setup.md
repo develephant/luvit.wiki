@@ -34,7 +34,7 @@ There is a manual backup of the data at https://github.com/luvit/lit-backup/.
 If you have deleted tags and wish to delete them from the github backup, run this before pushing new tags:
 
 ```sh
-git ls-remote | sed -e 's/.*refs\/tags\/\(.*[0-9]\)$/:\1/' | grep -v '{}' | xargs git push origin
+git ls-remote | grep -v '{}' | sed -e 's/.*refs\/tags\/\(.*\)$/:\1/'| xargs git push origin
 ```
 
 To push to this, log in as the lit user and push the tags to upstream.
