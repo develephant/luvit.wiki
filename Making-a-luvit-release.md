@@ -44,6 +44,10 @@ lit publish deps/* .
 
 Commit the version bump and create a signed annotated tag containing the changes for this version in it's body.
 
+```sh
+git tag -a -s 1.9.3
+```
+
 Push the branch and the tags to github.
 
 ```sh
