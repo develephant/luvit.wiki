@@ -28,7 +28,7 @@ A sample changelog for the luvit release:
  - http-codec@0.2.1: Added more foobar power
  - tls@1.2.3: patches for security holes
 
-Now let's update the package.lua file.  Running `lit make` will warn for any version mismatches where the best version is newer than what's in the package.lua.  It's best to update these at this time before bumping luvit's version.
+Now let's update the package.lua file.  Running `lit install` will warn for any version mismatches where the best version is newer than what's in the package.lua.  It's best to update these at this time before bumping luvit's version.
 
 Once that is all synced up, bump luvit's version in package.lua.
 
