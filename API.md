@@ -69,6 +69,26 @@ Emit a named event to all listeners with optional data argument(s).
 
 Remove a listener so that it no longer catches events.
 
+#### Emitter:propagate(name, target)
+
+Propagate an event to another target Emitter.
+
+Here is an example based o
+
+    local childEmitter = Emitter:new()
+    local ParentEmitter = Emitter:extend()
+    function Parent:initialize(childEmitter) 
+      self.childEmitter = childEmitter
+      
+      childEmitter:propagate('error', self) -- Propagate error events to the parent container.
+
+      self.on('error', p) -- Handle error events at parent
+    end
+
+    -- Emit an error event from the contained emitter instance.
+    local parent = ParentEmitter:new(childEmitter)
+    childEmitter:emit('error', 'event raised from child')
+
 #### Emitter:wrap(name)
 
 Utility that binds the named method `self[name]` for use as a callback.  The
