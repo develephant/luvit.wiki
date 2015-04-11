@@ -73,8 +73,6 @@ Remove a listener so that it no longer catches events.
 
 Propagate an event to another target Emitter.
 
-Here is an example based o
-
     local childEmitter = Emitter:new()
     local ParentEmitter = Emitter:extend()
     function Parent:initialize(childEmitter) 
