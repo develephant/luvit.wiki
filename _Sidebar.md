@@ -1,6 +1,6 @@
 **API Reference**
 
-*os
-*luvi
-*table
-*math
+ *os
+ *luvi
+ *table
+ *math
