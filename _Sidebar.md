@@ -1,6 +1,5 @@
 **API Reference**
 
-* os
-* luvi
-* table
-* math
+[os](http://os.com)
+[math](http://os.com)
+
